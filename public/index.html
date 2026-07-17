@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes Feeds · wire service for agents</title>
+  <meta name="description" content="Self-hosted feed engine for AI agents — turn any URL into a feed, read it over MCP.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230D1117'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E2A63B'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⚚</span>
+        <div>
+          <div class="eyebrow mono">WIRE SERVICE FOR AGENTS · MCP</div>
+          <h1>Hermes Feeds</h1>
+        </div>
+      </div>
+      <div class="status mono">
+        <span class="signal" id="signal" aria-hidden="true"></span>
+        <span id="status-text">connecting…</span>
+      </div>
+    </div>
+    <nav class="tabs mono" id="tabs" aria-label="Sections">
+      <a href="#/wire" data-tab="wire">WIRE</a>
+      <a href="#/feeds" data-tab="feeds">FEEDS</a>
+      <a href="#/bundles" data-tab="bundles">BUNDLES</a>
+      <a href="#/connect" data-tab="connect">CONNECT</a>
+    </nav>
+  </header>
+
+  <main id="view" class="view" aria-live="polite"></main>
+
+  <div id="gate" class="gate hidden" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="eyebrow mono">AUTHENTICATE</div>
+      <h2 id="gate-title">Enter your API key</h2>
+      <p class="muted">The key is printed in the server console on boot (and can be set via <span class="mono">HERMES_FEEDS_API_KEY</span>).</p>
+      <div class="field-row">
+        <input id="gate-input" type="password" class="mono" placeholder="hf_…" autocomplete="off">
+        <button id="gate-save" class="btn primary">Connect</button>
+      </div>
+      <p id="gate-error" class="err mono hidden">That key was rejected. Check the server console and try again.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast mono hidden" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
